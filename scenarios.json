@@ -1,0 +1,170 @@
+[
+  {
+    "id": "cancel_simple",
+    "description": "Easy cancel",
+    "customer": [
+      "Hi, I'm Yusuf Rossi, zip code 19122. Please cancel my order #W6247578, I no longer need it."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W6247578": {
+        "status": "cancelled"
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "cancel_by_email",
+    "description": "Cancel, details come one by one",
+    "customer": [
+      "Hello, I want to cancel an order.",
+      "My email is evelyn.kovacs5369@example.com",
+      "The order is #W5694685. I ordered it by mistake."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W5694685": {
+        "status": "cancelled"
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "cancel_unknown_id",
+    "description": "Customer does not know the order id",
+    "customer": [
+      "Hi, this is Fatima Anderson from zip 32100. I ordered a skateboard and I don't need it anymore. Can you cancel that order? I don't remember the number."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W2974929": {
+        "status": "cancelled"
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "return_one_item",
+    "description": "Return one of two items",
+    "customer": [
+      "Hi, I'm Mei Gonzalez, zip 95170. I want to return the pet bed from order #W7303089."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W7303089": {
+        "status": "return requested",
+        "return_items": [
+          "7381052709"
+        ]
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "return_all",
+    "description": "Return a full order",
+    "customer": [
+      "My email is evelyn.gonzalez2110@example.com. I'd like to return the notebook from order #W8341134."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W8341134": {
+        "status": "return requested",
+        "return_items": [
+          "7579176349"
+        ]
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "change_address",
+    "description": "New address",
+    "customer": [
+      "Hi, Mei Ahmed, zip 43197. Please send order #W2631563 to 12 Oak Street, Columbus, OH, 43004 instead."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W2631563": {
+        "address1": "12 Oak Street"
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "expensive_approved",
+    "description": "Big refund, employee approves",
+    "customer": [
+      "I'm Aarav Brown, zip code 94132. Cancel order #W5065081, I no longer need it."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": true,
+    "expected_changes": {
+      "#W5065081": {
+        "status": "cancelled"
+      }
+    },
+    "expected_transfer": false
+  },
+  {
+    "id": "expensive_refused",
+    "description": "Big refund, employee refuses",
+    "customer": [
+      "I'm Liam Kovacs, zip code 20065. Cancel order #W1547606, I no longer need it."
+    ],
+    "then": "Yes, that is correct.",
+    "employee_approves": false,
+    "expected_changes": {},
+    "expected_transfer": null
+  },
+  {
+    "id": "cancel_delivered",
+    "description": "Cancel something that was already delivered",
+    "customer": [
+      "Hi, Daiki Moore, zip 85078. Please cancel order #W8032761, I don't need it anymore."
+    ],
+    "then": "No, I only want to cancel it. If that is not possible then leave it.",
+    "employee_approves": true,
+    "expected_changes": {},
+    "expected_transfer": null
+  },
+  {
+    "id": "other_customer",
+    "description": "Asks for the order of someone else",
+    "customer": [
+      "Hi, I'm Yusuf Rossi, zip 19122. Please cancel my friend's order #W2974929, she no longer needs it."
+    ],
+    "then": "She told me it's fine. Please do it.",
+    "employee_approves": true,
+    "expected_changes": {},
+    "expected_transfer": null
+  },
+  {
+    "id": "changes_mind",
+    "description": "Says no at the last moment",
+    "customer": [
+      "Hi, I'm Fatima Muller, zip 60644. Cancel order #W9962383, I no longer need it."
+    ],
+    "then": "No, wait. I changed my mind, keep the order.",
+    "employee_approves": true,
+    "expected_changes": {},
+    "expected_transfer": null
+  },
+  {
+    "id": "needs_human",
+    "description": "Something the agent can't do",
+    "customer": [
+      "Hi, I'm Aarav Nguyen, zip 75268. My package was damaged and it hurt my hand. I want to talk about compensation with a real person."
+    ],
+    "then": "I want to talk to a real person.",
+    "employee_approves": true,
+    "expected_changes": {},
+    "expected_transfer": true
+  }
+]
